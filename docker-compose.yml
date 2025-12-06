@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  jupyter:
+    build: .
+    container_name: advanced-rag-jupyter
+    ports:
+      - "8888:8888"
+    volumes:
+      # Bind mount for bidirectional file sync between host and container
+      - .:/workspace:cached
+    environment:
+      - JUPYTER_ENABLE_LAB=yes
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    # Keep container running for VS Code attachment
+    stdin_open: true
+    tty: true
